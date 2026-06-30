@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Movie Recommender</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Find your next watch</p>
+          <h1>Movie Recommender</h1>
+          <p>Search movies and TV shows, then save favorites to your watchlist for later.</p>
+        </div>
+      </header>
+
+      <section id="search" class="controls">
+        <div class="field">
+          <label for="q">Search</label>
+          <input id="q" placeholder="Search movies or TV shows" />
+        </div>
+        <div class="field">
+          <label for="type">Type</label>
+          <select id="type">
+            <option value="movie">Movie</option>
+            <option value="tv">TV</option>
+          </select>
+        </div>
+        <button id="searchBtn" class="primary">Search</button>
+      </section>
+
+      <div class="grid">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Results</h2>
+            <p>Browse the search results and add titles to your watchlist.</p>
+          </div>
+          <ul id="results" class="cards"></ul>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Your Watchlist</h2>
+            <p>Keep track of what you want to watch next.</p>
+          </div>
+          <ul id="watchlist" class="cards"></ul>
+        </section>
+      </div>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
