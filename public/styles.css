@@ -149,61 +149,155 @@ button.primary:hover {
 
 .card {
   background: #ffffff;
-  padding: 1.25rem;
-  border-radius: 20px;
-  border: 1px solid transparent;
-  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.05);
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  min-height: 160px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card:hover {
-  border-color: rgba(79, 126, 252, 0.18);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
 }
 
-.card strong {
-  display: block;
-  font-size: 1.05rem;
-  margin-bottom: 0.65rem;
+.card-image {
+  position: relative;
+  width: 100%;
+  padding-top: 150%;
+  background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%);
+  overflow: hidden;
 }
 
-.meta {
-  font-size: 0.9rem;
+.card-image img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rating-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 0.4rem 0.8rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+}
+
+.watched-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(34, 197, 94, 0.9);
+  color: white;
+  padding: 0.4rem 0.8rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+}
+
+.empty {
+  grid-column: 1 / -1;
+  padding: 2rem !important;
+  text-align: center;
   color: #6b7280;
-  margin: 0.4rem 0 0.75rem;
+  background: #f8fafc;
+  border: 1px dashed rgba(15, 23, 42, 0.1);
+}
+
+.card-content {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-content .title {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  line-height: 1.4;
+  color: #1f2937;
+}
+
+.card-content .meta {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-bottom: 0.5rem;
+}
+
+.card-content .rating {
+  font-size: 0.85rem;
+  color: #fbbf24;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.card-content .overview {
+  font-size: 0.8rem;
+  color: #6b7280;
+  line-height: 1.4;
+  margin: 0.5rem 0;
+  flex-grow: 1;
 }
 
 .actions {
   margin-top: auto;
   display: flex;
-  flex-wrap: wrap;
   gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .actions button {
-  padding: 0.75rem 0.9rem;
-  border-radius: 14px;
-  border: 1px solid rgba(79, 126, 252, 0.12);
-  background: #f8fafc;
-  color: #1f2937;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  border: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  flex: 1;
+  min-width: 80px;
 }
 
-.actions button:hover {
-  background: #eef2ff;
+.add-btn {
+  background: #4f7efc;
+  color: white;
 }
 
-.actions button.remove {
-  background: #fff1f2;
-  border-color: rgba(239, 68, 68, 0.18);
-  color: #b91c1c;
+.add-btn:hover {
+  background: #3e67d9;
 }
 
-.actions button.toggle {
-  background: #eff6ff;
-  border-color: rgba(59, 130, 246, 0.18);
+.toggle-btn {
+  background: #dbeafe;
   color: #1d4ed8;
+  border: 1px solid #93c5fd;
+}
+
+.toggle-btn:hover {
+  background: #bfdbfe;
+}
+
+.remove-btn {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.remove-btn:hover {
+  background: #fecaca;
 }
 
 @media (max-width: 860px) {
@@ -228,4 +322,83 @@ button.primary:hover {
   .card {
     min-height: auto;
   }
+}
+
+.tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid rgba(15, 23, 42, 0.1);
+}
+
+.tab-btn {
+  padding: 1rem 1.5rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 500;
+  color: #6b7280;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.tab-btn.active {
+  color: #4f7efc;
+  border-bottom-color: #4f7efc;
+}
+
+.tab-btn:hover {
+  color: #4f7efc;
+}
+
+.controls.filters-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  align-items: end;
+  background: #f8fafc;
+  padding: 1.5rem;
+  border-radius: 16px;
+  margin-bottom: 2rem;
+}
+
+.controls.filters-panel .field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.controls.filters-panel small {
+  display: block;
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-top: -0.25rem;
+}
+
+.controls.filters-panel button {
+  padding: 0.95rem 1.25rem;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.controls.filters-panel .primary {
+  background: #4f7efc;
+  color: white;
+}
+
+.controls.filters-panel .primary:hover {
+  background: #3e67d9;
+  transform: translateY(-1px);
+}
+
+.controls.filters-panel .secondary {
+  background: #e5e7eb;
+  color: #1f2937;
+}
+
+.controls.filters-panel .secondary:hover {
+  background: #d1d5db;
 }

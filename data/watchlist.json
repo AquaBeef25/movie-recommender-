@@ -1,18 +1,26 @@
 [
   {
-    "id": "mr0nkiuq7g7r",
-    "addedAt": "2026-06-30T12:58:41.906Z",
+    "id": "mr1t9asq25t7",
+    "addedAt": "2026-07-01T08:25:42.122Z",
     "watched": false,
-    "tmdbId": "1061474",
-    "title": "Superman",
-    "type": "movie"
+    "tmdbId": "27205",
+    "title": "Inception",
+    "type": "movie",
+    "posterPath": "/xlaY2zyzMfkhk0HSC5VUwzoZPU1.jpg",
+    "overview": "Cobb, a skilled thief who commits corporate espionage by infiltrating the subconscious of his targets is offered a chance to regain his old life as payment for a task considered to be impossible: ",
+    "genres": [],
+    "rating": null
   },
   {
-    "id": "mr0nkzc9luqm",
-    "addedAt": "2026-06-30T12:59:03.273Z",
+    "id": "mr1tal7rjp0f",
+    "addedAt": "2026-07-01T08:26:42.279Z",
     "watched": false,
-    "tmdbId": "60625",
-    "title": "Rick and Morty",
-    "type": "movie"
+    "tmdbId": "11036",
+    "title": "The Notebook",
+    "type": "movie",
+    "posterPath": "/rNzQyW4f8B8cQeg7Dgj3n6eT5k9.jpg",
+    "overview": "An epic love story centered around an older man who reads aloud to a woman with Alzheimer's. From a faded notebook, the old man's words bring to life the story about a couple who is separated by World War II, and is then passionately reunited, seven years later, after they have taken different paths.",
+    "genres": [],
+    "rating": null
   }
 ]
